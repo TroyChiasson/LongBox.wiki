@@ -1,3 +1,118 @@
+## app.html
+
+### HTML Structure
+
+Defines the structure for the main page of the ScrollRack application, incorporating elements for user interaction such as card addition, card listing, and user login. It includes links to external CSS for styling and JavaScript for functionality.
+
+### Header
+
+The header section contains the main title "ScrollRack" and a login button. It serves as the introductory element of the page, offering a clear navigation point for user authentication.
+
+### Navigation Bar
+
+A navigation bar is provided, using an unordered list within a `<nav>` tag to facilitate movement between different sections of the site (Home, Folders, Prices, About). This element enhances site navigability and user experience.
+
+### Main Content: Add a New Card
+
+This section is dedicated to adding new cards to the ScrollRack database. It includes a form (`#addCardForm`) with input fields for the collector's number, card name, color, and mana cost of the card, along with a submit button that triggers validation and addition functions. This interactive feature allows users to contribute to the site's content dynamically.
+
+### Card List
+
+Displays a table (`#cardTable`) structured to list cards with details such as card name, collector's number, color, mana cost, and price. Includes functionality to remove selected cards or add them to a folder, enhancing user interaction with listed content.
+
+### Login Modal
+
+The login modal (`#loginModal`) is a hidden form that appears upon user action. It contains input fields for email and password, along with a login button, providing a secure method for user authentication.
+
+### Footer
+
+A simple footer with the text "ScrollRack" marks the document's end, maintaining brand consistency and providing a clean closure to the page layout.
+
+### External Resources
+
+The document links to an external CSS file (`app.css`) for visual styling and a JavaScript file (`app.js`) to enable the interactive features described, ensuring a cohesive and functional user experience.
+
+## app.css
+
+### Body Styling
+
+The global style for the body sets the 'Magic' font, applies a dark background color (#333333), white text color, and resets margin and padding to ensure a consistent layout across different browsers. Box sizing is set to border-box to include padding and border in the element's total width and height.
+
+### Header
+
+The `h1` tag and `.header` class are styled to align with the site's magical theme, using the 'Magic' font, a green background (#004a04), white text, and center alignment for text. The header is positioned relative to its container, with the login button absolutely positioned to the right.
+
+### Main Column
+
+Defines the full width for the main content column, ensuring that the layout is responsive and utilizes the available screen space effectively.
+
+### Checkbox and Button Styles
+
+Checkboxes within the `#cardTable` are styled with margin and vertical alignment for better visual integration with other table elements. Buttons inherit the 'Magic' font, are styled with a green background that darkens on hover, and have rounded corners for a polished look.
+
+### Input and Button Adjustments
+
+Text inputs and buttons receive consistent margin, padding, and width styling to ensure uniformity and ease of use across the form elements.
+
+### Table Styling
+
+The `#cardTable` headers (`th`) and cells (`td`) are styled with padding for readability and alignment, enhancing the data presentation within the card list.
+
+### Font Definition
+
+The `@font-face` rule is used to define the 'Magic' custom font, pointing to a TrueType font file (`magic.TTF`), ensuring the unique typography is applied throughout the site.
+
+### Footer
+
+The footer is styled consistently with the header, using the 'Magic' font, a green background, white text, and centered text alignment, providing a cohesive look and feel to the bottom of the page.
+
+### Navigation Bar
+
+Styles for the navigation bar (`nav`) and its elements (ul, li, a) ensure visual consistency with the site's theme, using the 'Magic' font where applicable, a green background, white text, and bold, larger text for links without text decoration.
+
+### Content Sections
+
+The `#addCardSection`, `#cardListSection`, and `#folderSection` are styled with margins, padding, border, and border-radius for visually distinct areas that enhance user interaction and content focus.
+
+### Modal
+
+The modal and its content are styled to appear as an overlay with a semi-transparent black background. The `.modal-content` has a centered layout, a gray background, and a border, creating a distinct dialog box for user interactions like login.
+
+### Close Button
+
+The close button (`close`) within modals is styled for clear visibility and interaction feedback, changing color on hover or focus to indicate its functionality.
+
+## app.js
+
+### validateCollectorNumber Function
+
+This function ensures that the collector's number input by the user is valid, containing only numeric characters. If the input is not valid, it alerts the user and clears the input field, preventing the addition of invalid or incorrectly formatted collector numbers.
+
+### addCard Function
+
+Facilitates the addition of a new card to the card list table. It collects input values for the collector's number, card name, color, and mana cost from the form, creates a new table row with this information along with a checkbox for selection, and appends the row to the card list. After adding the card, it clears the input fields to ready the form for another entry.
+
+### Checkbox Change Listeners
+
+Sets up event listeners for all checkboxes within the card list. When a checkbox's state changes, it triggers the `handleCheckboxChange` function to determine if the "Remove Cards" button should be displayed or hidden based on whether any checkboxes are checked.
+
+### handleCheckboxChange Function
+
+Checks all checkboxes within the card list. If at least one is selected, the "Remove Cards" button is made visible, allowing the user to remove selected cards. If none are selected, the button is hidden again.
+
+### removeSelectedCards Function
+
+Iterates over all checkboxes, removing the parent table row of each checked checkbox from the card list. This function allows users to delete entries they no longer wish to keep.
+
+### showTab Function
+
+Controls the display of tabbed content on the page. It hides all elements with the "tabcontent" class and then displays the content associated with a specified tab name. This improves the user experience by allowing for organized content navigation.
+
+### Modal Display Logic
+
+Upon the page's load, event listeners are set up for the login modal's display control. The login button opens the modal, the close button hides it, and clicking outside the modal also causes it to close. This logic enhances user interaction with modal elements, providing intuitive control over modal visibility.
+
+
 ## folders.html
 
 ### HTML Structure
@@ -81,3 +196,14 @@ The `#folderList` and its items (`li`) remove default list styling for a cleaner
 ### Footer
 
 The footer is consistently styled with the 'Magic' font, green background, white text, and centered text alignment, wrapping up the document with a cohesive visual end.
+
+## folders.js
+
+### createFolder Function
+
+This function is triggered when a user attempts to add a new folder. It retrieves the folder name input by the user, validates to ensure it's not empty (showing an alert if it is), creates a new list item (`<li>`) with the folder name, and appends this item to the existing list of folders (`#folderList`). Finally, it clears the input field to ready it for the next entry. This process allows for dynamic addition of content based on user input, enhancing interactivity and user engagement on the page.
+
+### showTab Function
+
+The `showTab` function is designed to enhance the page's interactivity by controlling the display of tabbed content. It hides all elements with the class name "tabcontent" and then displays the content associated with the tab that the user selects. This is achieved by looping through all elements of class "tabcontent," setting their display style to "none" to hide them, and then finding the specific tab content by ID and setting its display style to "block" to show it. This functionality supports a more organized and user-friendly interface, especially in applications with multiple sections of content accessible via tabs.
+
