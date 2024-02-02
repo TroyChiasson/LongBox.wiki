@@ -7,13 +7,11 @@ ScrollRack is a web application for organizing Magic: The Gathering cards.
 ## Database Design
 
 The application and website both utilize a Firebase Firestore database, with cascading collections for each color combination, then card type, and finally each mana cost (from 0-20). inside every mana cost collection are the documents that should fit that design. 
-_i.e. the card **Sol Ring** is under 0-color -> artifact -> 1 -> Sol Ring_
+_i.e. the card **Sol Ring** is under /All_Cards/0_color/colorless/0/artifact/Sol_Ring
 
 ### Schema
 
-One table contain the list of all the user's cards (`user_cards`), which has primary keys `set_name` `collector_code` that are also foreign keys in the `api_dump` table. The `api_dump` table contains one entry for each datapoint in the Scryfall API (~450k objects).
-
-![EER](https://github.com/TroyChiasson/LongBox/assets/80844548/7ab379c8-ad8a-42a1-a037-32d87f88aa2d)
+Firebase uses noSQL and because of this we must use collections. The idea is that we have a collection that sorts all known unique printing's of magic cards and then a collection that has Users. Each user gets an 'id' and they get their own db that houses 'all_user_cards' which just reference our main db with all printings.
 
 ### Views
 
@@ -55,3 +53,24 @@ It is import to have `stepper.h` in the arduino control script to be able to use
 ### Controlling motors
 
 We have to assign a `step` and `direction` that matches the pins on the arduino for each stepper motor we have plugged into it. Once these are set you need to initialize the motors being used with `stepper()`. Then in our loop for counting cards, every 5 cards we can move the stepper motor by declaring a `step` and direction. So each step will raise or lower the platforms.
+
+## Google Cloud Platform Setup/Usage
+
+### Setup of GCP
+
+We went with firebase as our database and website host as it has everything we need to get it running. The best part is that it links with GCP which gives us cloud functions, cloud run, analytics, storage, buckets. As of right now setup involves an invite to our gcp project and then using IAM rights to give permissions to use certain things. To integrate and use on .js, .html, etc. we need several steps
+- install google-cloud-firestore on terminal
+- install --user firebase-admin on terminal 
+- install google-auth on terminal
+- gcloud auth application-default login on terminal
+
+### Usage of GCP/Firebase
+
+It's tricky as of right now to get everything configureed, i.e the Rules on firebase, initiliazing the app, referengin, security, etc. In firther sprints this will be addressed but as of right now it works and it works by following these key things
+- npm install -g firebase-tools on the terminal of the project
+- Then in the project it is important to have our firebaseConfig credentials and then initializeApp(firebaseConfig) before ever referencing firebase, the database, the storage, etc.
+
+#### Examples of usage
+
+firebase.auth().createUserWithEmailAndPassword(email, password) - to reference the built in function for user
+firebase.firestore().collection('Users').doc(userId).collection('All_User_cards'); - to reference the database of a user
