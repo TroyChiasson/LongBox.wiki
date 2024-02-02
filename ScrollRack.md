@@ -13,15 +13,6 @@ _i.e. the card **Sol Ring** is under /All_Cards/0_color/colorless/0/artifact/Sol
 
 Firebase uses noSQL and because of this we must use collections. The idea is that we have a collection that sorts all known unique printing's of magic cards and then a collection that has Users. Each user gets an 'id' and they get their own db that houses 'all_user_cards' which just reference our main db with all printings.
 
-### Views
-
-There are two basic views for each table that simply displays all entries within.
-
-![API_Datapoints](https://github.com/TroyChiasson/LongBox/assets/80844548/b5cd0d2a-2c9c-4840-bb4c-568a9328a514)
-
-![User's Cards](https://github.com/TroyChiasson/LongBox/assets/80844548/506b8174-e96e-4270-b582-3dceb76ceab2)
-
-
 ## Scryfall API
 
 Using the API avaiable on Scryfall.com, we are able to search for cards by different characteristics.
