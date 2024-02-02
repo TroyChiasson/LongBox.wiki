@@ -6,54 +6,132 @@ ScrollRack is a web application for organizing Magic: The Gathering cards.
 
 ## longbox.js
 
-### Express Server Setup
+### Server Setup with Express
 
-In this part of the code, an Express.js server is configured to handle HTTP requests. It uses the `express` and `body-parser` libraries to create and parse requests.
+Initializes an Express server and sets up middleware for parsing URL-encoded bodies with the `body-parser` library. The server listens on port 3000 and logs a message to the console when it starts running, indicating successful initialization.
 
-### Server Start
+### validateCollectorNumber Function
 
-This section initiates the Express server to listen on port 3000 for incoming requests. A console message confirms that the server is up and running. This is to be edited further when the .js can be fully implemented with the MySQL database.
+Validates the collector's number entered by the user, ensuring it contains only numeric characters. If the validation fails, it alerts the user and clears the input field to prompt for correct input.
 
-### `validateCollectorNumber` Function
+### createFolder Function
 
-The `validateCollectorNumber` function validates the user's input for Collector's Number to ensure it contains only numeric characters. If the input is not valid, it displays a message and clears the input field.
+Creates a new folder based on user input. It checks if the folder name is not empty before proceeding to create a new list item (`<li>`) with the folder name and appending it to the folder list. This function enhances user interaction by allowing dynamic content creation.
 
-### `addCard` Function
+### addCard Function
 
-The `addCard` function retrieves user inputs for Collector's Number, Card Name, Color, and Mana Cost from the form. It then dynamically creates a new table row for the card, populates it with the entered values, and appends it to the card list table. Once a card is done adding, all fo the input fields are cleared.
+Adds a new card to the card list. It collects values from form inputs, creates a new table row with these values along with a checkbox for selection, and appends this row to the card list. This function demonstrates dynamic DOM manipulation based on user input.
 
-### 'removeSelectedCards' Function
+### Checkbox Change Listeners
 
-The removeSelectedCards function removes selected cards from the card list table. When the "Remove Cards" button is clicked, it checks for checkboxes that are marked as selected. If a card is selected, its table row is removed from the table.
+Sets event listeners on checkboxes to trigger the `handleCheckboxChange` function when their state changes. This function manages the display of the "Remove Cards" button based on whether any checkboxes are checked, enhancing the user experience with interactive elements.
 
-### 'addToFolder' Function
+### handleCheckboxChange Function
 
-The addToFolder function is intended to add selected cards to a folder, though the specific implementation details are not provided in this code snippet. It can be customized to handle card-to-folder interactions, such as creating a folder selection UI or processing folder data.
+Evaluates the state of checkboxes within the card list to toggle the visibility of the "Remove Cards" button. This dynamic response to user interaction allows for a cleaner interface, showing options only when relevant.
+
+### addFolder Function
+
+An alternative implementation of a folder creation function that closely resembles `createFolder`, demonstrating how to manage user input and dynamically update the DOM based on that input.
+
+### removeSelectedCards Function
+
+Iterates through checkboxes, removing rows for checked boxes from the card list. This function allows users to manage their card list effectively, removing unwanted entries.
+
+### addToFolder Function
+
+A placeholder function indicating an intended feature to allow users to add selected cards to a specific folder. This function outlines the plan for further development of the application's functionality.
+
+### Note
+
+The presence of both server setup code and DOM manipulation functions in the same file suggests a blending of server-side and client-side logic, typically seen in full-stack JavaScript applications. However, for execution, the DOM manipulation functions would be part of the client-side codebase, separate from the server-side Express application.
+
 
 ## longbox.html
 
-### HTML Structure
+### Document Structure and Meta
 
-This defines the HTML structure of the web page. It includes the layout for adding new cards and displaying the card list. It also links to external CSS and JavaScript files.
+Defines the structure for a web application called "MTG Card Organizer" with responsive design settings. The document includes an embedded style block for immediate custom styles and links to an external stylesheet for comprehensive styling.
 
-### Font Definition
+### Custom Font and Body Styling
 
-Defines a custom font named 'Magic' using the `@font-face` rule and applies this font to the entire page.
+Introduces a custom font named 'Magic' applied to the body and headings, establishing a thematic consistency across the application. The embedded style block also includes specific styles for form elements, navigation, and interactive components like the login link and form.
 
-### Page Content
+### Header with Login Link
 
-Contains the main content of the web page, including the title, the form for adding cards, and the table for displaying the card list.
+Features a main heading for the application "ScrollRack" with an interactive login link styled to appear distinct and clickable, positioned within the header for easy access.
 
-### New Buttons
+### Navigation Bar
 
-"Remove Cards" and "Add to Folder," are buttons in the card list section to allow users to remove selected cards. The Add to Folder button will soon be coded through as a way of organizing the user's cards in the selected folder.
+Presents a simple navigation bar with links to the Home, About, Download, and Contact pages, facilitating easy navigation within the site.
+
+### Card Addition Section
+
+Contains a form (`#addCardForm`) allowing users to input details about a new card (collector's number, card name, color, mana cost) and submit it via a button that triggers client-side validation and addition functions. This section is designed for user interaction, enabling them to contribute content dynamically.
+
+### Card List Display
+
+Introduces a table structure (`#cardTable`) for displaying added cards with details such as card name, collector's number, color, mana cost, and price. Includes buttons for removing selected cards and adding them to a folder, enhancing the application's interactivity and functionality.
+
+### Folder Management
+
+Provides a UI component for folder management, including a button to add a new folder and an input field for the folder name. The `#folderList` div is designated to display the folders dynamically added by the user.
+
+### Login Form
+
+A hidden login form (`#loginForm`) is revealed upon clicking the login link, offering fields for username and password and a login button. This form is styled to float above the rest of the content, with a dark background and white text for visibility.
+
+### Footer
+
+Concludes the document with a simple footer containing the application's name, reinforcing the brand and providing a tidy end to the page layout.
+
+### JavaScript Integration
+
+Links to an external JavaScript file (`longbox.js`) that contains the logic for card and folder management, along with embedded script functions for showing the login form and processing login actions. This setup demonstrates the integration of client-side scripting to enhance the application's interactivity and user experience.
 
 
 ## longbox.css
 
-### Styling
+### Global Styles
 
-Defines the CSS styles for the web page. Styles the body, headings, form elements, buttons, and table headers, giving the page a coherent and visually appealing design.
+Defines the global style for the application using the 'Magic' custom font, setting a dark background color (#333333) and white text color for high contrast and readability. It also standardizes the margin, padding, and box-sizing across all elements.
+
+### Header Style
+
+Styles the `h1` element to stand out with the 'Magic' font, a green background (#004a04), white text color, padding for spacing, and centered text alignment, enhancing the visual appeal of the application's title.
+
+### Columns Layout
+
+Introduces a flexbox layout for `.columns` with a responsive design that allows `.column.main` and `.column.side` to flexibly adjust their sizes and stack vertically on smaller screens. This structure provides a responsive and adaptable layout for displaying content side by side or stacked, depending on the screen width.
+
+### Responsive Design
+
+Includes a media query for screens with a maximum width of 600px, adjusting the layout of `.column.side` and `.column.main` to stack vertically by setting their width to 100%, ensuring the application remains usable and visually appealing on mobile devices.
+
+### Section Styling
+
+Applies consistent styling to sections like `#addCardSection`, `#cardListSection`, and `#folderSection` with margins, padding, a border, and rounded corners, creating visually distinct areas within the application.
+
+### Form Elements and Buttons
+
+Styles input fields and buttons with consistent margins, padding, and width. Buttons receive additional styling with a green background (#004a04), white text color, and visual feedback on hover, enhancing the user interface's interactivity and visual consistency.
+
+### Table Styling
+
+Ensures readability and visual structure in the `#cardTable` by styling checkboxes, table headers (`th`), and table cells (`td`) for alignment and spacing, facilitating easy reading and interaction with the card list.
+
+### Footer and Navigation Bar
+
+The footer and navigation bar are styled to match the application's overall theme, with the 'Magic' font for branding continuity, a green background (#004a04), and white text. Navigation links are made bold for emphasis, with a hover effect to improve user interaction.
+
+### Folder List and Items
+
+Styles for `#folderList` and `.folder-item` include top margins and bottom margins, respectively, organizing the display of folders in a clear and structured manner, enhancing the application's organizational features.
+
+### Custom Font
+
+Declares the 'Magic' font using the `@font-face` rule, linking to a TrueType Font file (`magic.TTF`), which underscores the thematic design choice across the application.
+
 
 ## Database Design
 
