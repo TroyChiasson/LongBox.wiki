@@ -59,15 +59,15 @@ We have to assign a `step` and `direction` that matches the pins on the arduino 
 ### Setup of GCP
 
 We went with firebase as our database and website host as it has everything we need to get it running. The best part is that it links with GCP which gives us cloud functions, cloud run, analytics, storage, buckets. As of right now setup involves an invite to our gcp project and then using IAM rights to give permissions to use certain things. To integrate and use on .js, .html, etc. we need several steps
-- install google-cloud-firestore on terminal
-- install --user firebase-admin on terminal 
-- install google-auth on terminal
-- gcloud auth application-default login on terminal
+- `install google-cloud-firestore` on terminal
+- `install --user firebase-admin` on terminal
+- `install google-auth` on terminal
+- `gcloud auth application-default` login on terminal
 
 ### Usage of GCP/Firebase
 
 It's tricky as of right now to get everything configureed, i.e the Rules on firebase, initiliazing the app, referengin, security, etc. In firther sprints this will be addressed but as of right now it works and it works by following these key things
-- npm install -g firebase-tools on the terminal of the project
+- `npm install -g firebase-tools` on the terminal of the project
 - Then in the project it is important to have our firebaseConfig credentials and then initializeApp(firebaseConfig) before ever referencing firebase, the database, the storage, etc.
 
 #### Examples of usage
