@@ -93,7 +93,7 @@ As of the second sprint, we've focused on decreasing the field of view to the se
 ### Framework
 ![](https://github.com/TroyChiasson/LongBox/blob/main/backRear.PNG)
 ![](https://github.com/TroyChiasson/LongBox/blob/main/rightFrontal.PNG)
-![Dashboard](LeftFrontal.PNG)
+![](https://github.com/TroyChiasson/LongBox/blob/main/LeftFrontal.PNG)
 
 ## Arduino Controls
 
