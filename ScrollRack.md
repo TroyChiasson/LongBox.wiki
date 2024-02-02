@@ -72,5 +72,5 @@ It's tricky as of right now to get everything configureed, i.e the Rules on fire
 
 #### Examples of usage
 
-firebase.auth().createUserWithEmailAndPassword(email, password) - to reference the built in function for user
-firebase.firestore().collection('Users').doc(userId).collection('All_User_cards'); - to reference the database of a user
+`firebase.auth().createUserWithEmailAndPassword(email, password)` - to reference the built in function for user
+`firebase.firestore().collection('Users').doc(userId).collection('All_User_cards');` - to reference the database of a user
