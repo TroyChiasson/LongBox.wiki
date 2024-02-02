@@ -74,3 +74,11 @@ It's tricky as of right now to get everything configureed, i.e the Rules on fire
 
 `firebase.auth().createUserWithEmailAndPassword(email, password)` - to reference the built in function for user
 `firebase.firestore().collection('Users').doc(userId).collection('All_User_cards');` - to reference the database of a user
+
+### Firebase Hosting
+
+We also use firebase to host our website, which can be invoked on the same command line interface to install firebase and its related tools. In the directory of the program you initialize, you type the following after installed firebase tools and logging in.
+- firebase init hosting
+- Next the cli will walk you through the setup, and in this case we selected our existing project
+- Then you create a public directory for the service to see all the files for the webapp
+- once everything is setup you can locally host the website for testing with "firebase serve" and then use "firebase deploy" to deploy the site to the web
