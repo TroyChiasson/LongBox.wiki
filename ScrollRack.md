@@ -1,29 +1,4 @@
-# ScrollRack Documentation
 
-- [Introduction](#introduction)
-- [longbox.js](#longboxjs)
-  - [Express Server Setup](#express-server-setup)
-  - [Server Start](#server-start)
-  - [`validateCollectorNumber` Function](#validatecollectornumber-function)
-  - [`addCard` Function](#addcard-function)
-- [longbox.html](#longboxhtml)
-  - [HTML Structure](#html-structure)
-  - [Font Definition](#font-definition)
-  - [Page Content](#page-content)
-  - [Buttons](#buttons).
-- [longbox.css](#longboxcss)
-  - [Styling](#styling)
-  - [Font Definition](#font-definition-css)
-- [Database Design](#database-design)
-  - [Schema](#schema)
-  - [Views](#views)
-- [Scryfall API](#scryfall-api)
-- [Card Recognition](#card-recognition)
-- [Machine Design](#machine-design)
-  - [Framework](#framework)
-- [Arduino Controls](#arduino-controls)
-    - [Libraries](#libraries)
-    - [Controlling Motors](#controlling-motors)
 
 ## Introduction
 
