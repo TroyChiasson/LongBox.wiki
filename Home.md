@@ -109,7 +109,8 @@ Here is a search for a card by its exact name, Mana Crypt.
 
 ## Card Recognition
 Using Python and the openCV library, a camera is used to view the world in which a card is placed in its field of view.
-There were difficulties finding good ways to implement the actual recognition of a card, so to this point (the first retro) the user can click a button when a card is in view and there is an attempt to scrape the text from the card that is visible. This information would then be parsed for useful text to be fed to the Scryfall API.
+
+As of the second sprint, we've focused on decreasing the field of view to the section that contains the name of the card. Using recog.py, video is prepped to take a snapshot of the camera's view when the user specifies. When this happens, what can be read by the optical character recognition software is saved to a text file. This text file will create a new line for each snapshot of text. Using a common text function, each line is compared and tokenized to see the most occurring words shared between each line. Using an adaptive threshold on the maximum frequency of the words, an assumed card name is generated to be used in our search.
 
 ## Machine Design
 
