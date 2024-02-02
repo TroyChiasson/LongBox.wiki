@@ -91,7 +91,7 @@ As of the second sprint, we've focused on decreasing the field of view to the se
 ## Machine Design
 
 ### Framework
-![Dashboard](backRear.PNG)
+![](https://github.com/TroyChiasson/LongBox/blob/main/backRear.PNG)
 ![Dashboard](rightFrontal.PNG)
 ![Dashboard](LeftFrontal.PNG)
 
