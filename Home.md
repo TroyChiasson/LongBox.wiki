@@ -82,7 +82,8 @@ Defines the CSS styles for the web page. Styles the body, headings, form element
 
 ## Database Design
 
-The application and website both utilize a MySQL database that contains two tables.
+The application and website both utilize a Firebase Firestore database, with cascading collections for each color combination, then card type, and finally each mana cost (from 0-20). inside every mana cost collection are the documents that should fit that design. 
+_i.e. the card **Sol Ring** is under 0-color -> artifact -> 1 -> Sol Ring_
 
 ### Schema
 
