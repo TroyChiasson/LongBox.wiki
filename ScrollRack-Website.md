@@ -1,5 +1,13 @@
 ## longbox.js
 
+As soon as a user logs in or reloads the page there is an OAuthStateChange event watcher that then grabs the user id and call the getCardsFromFirestore and getFoldersFromFirestore function which essentially iterates over all their cards/folders and repopulates to emulate persistence. I do believe there is a better way to do this but I have not been able get the firebase.persistence working yet.
+
+### Field Sorting in Card List Section
+There exists the sortDisplayedCards function that grabs the users input from the html whenever they press ascend or descend and then it passes the param to the function and carries out the correct order using orderBy function and populating the Card List section.
+
+### Displaying Images When Hovering
+We have the displayImage popup and the getImageURLFromStorage which work together so that whenever the user hovers overs the card name in Card List the document event listener which listens for mouse hovering over tells the display function to trigger which call getImage function to grab the (as of right now first image but this will change once set images are included) card image and display in a little box for the user to see.
+
 ### Server Setup with Express
 
 Initializes an Express server and sets up middleware for parsing URL-encoded bodies with the `body-parser` library. The server listens on port 3000 and logs a message to the console when it starts running, indicating successful initialization.
