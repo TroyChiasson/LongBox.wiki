@@ -78,11 +78,11 @@ We also use firebase to host our website, which can be invoked on the same comma
 ## Populating our Card and User's Cards Databases
 
 
-## Populating Database with All Cards
+### Populating Database with All Cards
 
 We redone our populating database functionality. formerly we were querying Scryfall.com, filtering data we need, and then sending it to out Firestore database. Now, using MTGJSON.com our "server" computer is able to download a single file with all lines of available magic cards. Using this file, we can filter data we need and send it to our Firestore database. This was done in hopes to speed up the process of propagating our database, removing repeated query calls to a separate website.
 
-## Populating User's Cards Database
+### Populating User's Cards Database
 
 A script was made to allow imports from popular websites and applications like TCGPlayer's card scanning app, taking in provided text from the clipboard and manipulating it in a way that allows the selected cards to be added to the users collection.
 
