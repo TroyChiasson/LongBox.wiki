@@ -164,6 +164,14 @@ The document's styling is primarily handled by the linked `longbox.css` file, en
 
 ## About.html
 
+### Finance.html
+
+The tab leads to a separate page that shows the recent financials for cards that were pulled the night before. When it loads it calls a script to grab from two folders in the real time database. These two folders then populate a a table for the winners and loser side, more styling is needed as time goes on
+
+### Functionality Cards in Card List
+
+The user is able to switch the printings of cards via an event listener for cards added to the table which carries out the tasks, this section is where switchPrintings() is located.
+
 ### Document Head
 
 The document starts with the standard HTML5 doctype, specifying language, character set, and viewport settings for responsive design. The title "About" sets the context for the content of the page. It links to an external stylesheet, `longbox.css`, for consistent styling across the website and includes an embedded style block to customize the appearance of the about section, particularly focusing on text alignment and link color within `#about-section`.
