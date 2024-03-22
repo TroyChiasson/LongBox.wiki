@@ -1,0 +1,2 @@
+## The Foundation
+After our concept redesign, we added a mobile application to our functionality for ScrollRack. Sprint 4's focus on the application was to get a basic groundwork of the application up and running. Our logo has been implemented and is shown when starting up and in the menu bar. We've got a basic framework in line to place user's collections, decks, and login information for next sprint
