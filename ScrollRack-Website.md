@@ -170,7 +170,7 @@ The tab leads to a separate page that shows the recent financials for cards that
 
 ### Functionality Cards in Card List
 
-The user is able to switch the printings of cards via an event listener for cards added to the table which carries out the tasks, this section is where switchPrintings() is located.
+The user is able to switch the printings of cards via an event listener for cards added to the table which carries out the tasks, this section is where "switchPrintings()" is located.
 
 ### Document Head
 
