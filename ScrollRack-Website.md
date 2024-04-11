@@ -44,6 +44,10 @@ Iterates through checkboxes, removing rows for checked boxes from the card list.
 
 A placeholder function indicating an intended feature to allow users to add selected cards to a specific folder. This function outlines the plan for further development of the application's functionality.
 
+### exportSelectedCards Function
+
+A function that utilizes the checkbox listeners to see what cards the user selects for export to third party sites like online marketplaces or deck-builders. it creates a list based on what cards are selected and then iterates over the list in a helper function that shows the full list to exported in a popup, following the most common formatting seen by the former third party sites.
+
 ### Note
 
 The presence of both server setup code and DOM manipulation functions in the same file suggests a blending of server-side and client-side logic, typically seen in full-stack JavaScript applications. However, for execution, the DOM manipulation functions would be part of the client-side codebase, separate from the server-side Express application.
@@ -164,7 +168,7 @@ The document's styling is primarily handled by the linked `longbox.css` file, en
 
 ## About.html
 
-### Finance.html
+## Finance.html
 
 The tab leads to a separate page that shows the recent financials for cards that were pulled the night before. When it loads it calls a script to grab from two folders in the real time database. These two folders then populate a a table for the winners and loser side, more styling is needed as time goes on
 
