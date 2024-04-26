@@ -86,6 +86,7 @@ Provides a UI component for folder management, including a button to add a new f
 ### Login Form
 
 A hidden login form (`#loginForm`) is revealed upon clicking the login link, offering fields for username and password and a login button. This form is styled to float above the rest of the content, with a dark background and white text for visibility.
+Also in the login form is the option for the user to reset their password via the email associated with their account, all handled by firebase. The only thing needed by the developer is to call firebase.auth().sendPasswordResetEmail("account_email").
 
 ### Footer
 
